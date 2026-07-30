@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RYVAL — August 2026 Content Plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0A0A12;
+    --panel:#14141F;
+    --panel-raised:#1B1B2A;
+    --panel-hi:#20202F;
+    --hair:#2A2A3D;
+    --violet:#8B5CF6;
+    --violet-deep:#6D28D9;
+    --magenta:#E238A8;
+    --mint:#2ECC71;
+    --mint-dim:#1E9C57;
+    --rose:#FB4570;
+    --rose-dim:#C22B52;
+    --paper:#F3F2F8;
+    --mist:#A6A4BC;
+    --fog:#6E6C84;
+    --gold:#E0B84A;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:
+      radial-gradient(1100px 500px at 12% -8%, rgba(139,92,246,0.16), transparent 60%),
+      radial-gradient(900px 500px at 96% 8%, rgba(226,56,168,0.10), transparent 55%),
+      var(--ink);
+    color:var(--paper);
+    font-family:'Inter',sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.display{font-family:'Space Grotesk',sans-serif;}
+  .mono{font-family:'JetBrains Mono',monospace;}
+  a{color:inherit;text-decoration:none;}
+
+  /* ---------- ticker ---------- */
+  .ticker-wrap{
+    background:#0E0E18;
+    border-bottom:1px solid var(--hair);
+    overflow:hidden;
+    white-space:nowrap;
+    padding:9px 0;
+    position:relative;
+    z-index:40;
+  }
+  .ticker-track{display:inline-flex;animation:scroll 38s linear infinite;}
+  .ticker-wrap:hover .ticker-track{animation-play-state:paused;}
+  @keyframes scroll{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+  .tick{display:inline-flex;align-items:center;gap:8px;padding:0 26px;font-size:12.5px;color:var(--mist);border-right:1px solid var(--hair);}
+  .tick b{color:var(--paper);font-weight:600;}
+  .dot{width:6px;height:6px;border-radius:50%;background:var(--mint);box-shadow:0 0 8px var(--mint);flex:none;}
+  .up{color:var(--mint);font-family:'JetBrains Mono',monospace;font-weight:600;}
+  .down{color:var(--rose);font-family:'JetBrains Mono',monospace;font-weight:600;}
+
+  /* ---------- topbar ---------- */
+  .topbar{
+    position:sticky;top:0;z-index:39;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:16px 28px;
+    background:rgba(10,10,18,0.78);
+    backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--hair);
+  }
+  .logo{display:flex;align-items:center;gap:10px;}
+  .logo .mark{
+    width:30px;height:30px;border-radius:9px;
+    background:linear-gradient(135deg,var(--violet),var(--magenta));
+    display:flex;align-items:center;justify-content:center;
+    font-weight:700;font-size:15px;color:white;
+  }
+  .logo .word{font-family:'Space Grotesk';font-weight:700;font-size:19px;letter-spacing:0.5px;}
+  .logo .tag{font-size:11.5px;color:var(--fog);border-left:1px solid var(--hair);padding-left:10px;margin-left:2px;}
+  nav.pills{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;}
+  nav.pills::-webkit-scrollbar{display:none;}
+  nav.pills a{
+    font-size:12.5px;color:var(--mist);padding:7px 13px;border-radius:20px;white-space:nowrap;
+    transition:.15s;
+  }
+  nav.pills a:hover{background:var(--panel-raised);color:var(--paper);}
+
+  .wrap{max-width:1180px;margin:0 auto;padding:0 28px;}
+
+  /* ---------- hero ---------- */
+  .hero{padding:56px 0 30px;}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:7px;
+    font-size:11.5px;letter-spacing:1.6px;color:var(--violet);font-weight:600;
+    text-transform:uppercase;margin-bottom:14px;
+  }
+  .eyebrow::before{content:'';width:16px;height:1px;background:var(--violet);}
+  .hero h1{font-size:42px;line-height:1.1;margin:0 0 14px;font-weight:700;}
+  .hero h1 span{background:linear-gradient(135deg,var(--violet),var(--magenta));-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .hero p.lede{font-size:16px;color:var(--mist);max-width:640px;line-height:1.6;margin:0 0 34px;}
+
+  .funnel-row{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:8px;}
+  @media(max-width:800px){.funnel-row{grid-template-columns:1fr;}}
+  .funnel-card{
+    background:linear-gradient(180deg,var(--panel-raised),var(--panel));
+    border:1px solid var(--hair);border-radius:18px;padding:26px 26px 22px;position:relative;overflow:hidden;
+  }
+  .funnel-card::before{
+    content:'';position:absolute;top:-40%;right:-20%;width:220px;height:220px;border-radius:50%;
+    filter:blur(50px);opacity:0.22;
+  }
+  .funnel-card.gg::before{background:var(--violet);}
+  .funnel-card.main::before{background:var(--magenta);}
+  .funnel-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;}
+  .funnel-tag{font-size:11px;font-weight:700;letter-spacing:1px;padding:4px 10px;border-radius:20px;}
+  .funnel-tag.gg{background:rgba(139,92,246,0.18);color:#C4A6FF;}
+  .funnel-tag.main{background:rgba(226,56,168,0.18);color:#F5A9DA;}
+  .funnel-role{font-size:11.5px;color:var(--fog);}
+  .funnel-big{font-family:'Space Grotesk';font-size:40px;font-weight:700;line-height:1;margin-bottom:4px;position:relative;}
+  .funnel-sub{font-size:12.5px;color:var(--mist);margin-bottom:18px;position:relative;}
+  .funnel-mini{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;position:relative;}
+  .mini-stat{background:rgba(255,255,255,0.03);border:1px solid var(--hair);border-radius:11px;padding:10px 8px;text-align:center;}
+  .mini-stat b{display:block;font-family:'JetBrains Mono';font-size:15px;margin-bottom:2px;}
+  .mini-stat span{font-size:10px;color:var(--fog);text-transform:uppercase;letter-spacing:.4px;}
+
+  /* ---------- sections generic ---------- */
+  section{padding:64px 0;border-top:1px solid var(--hair);}
+  section:first-of-type{border-top:none;}
+  .sec-head{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:30px;}
+  .sec-head h2{font-size:26px;margin:0;font-weight:600;}
+  .sec-head .num{font-family:'JetBrains Mono';color:var(--fog);font-size:13px;}
+  .sec-desc{color:var(--mist);font-size:14.5px;max-width:680px;line-height:1.65;margin:-16px 0 30px;}
+
+  /* ---------- market-style growth cards ---------- */
+  .card-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+  @media(max-width:900px){.card-grid{grid-template-columns:repeat(2,1fr);}}
+  @media(max-width:600px){.card-grid{grid-template-columns:1fr;}}
+  .mcard{
+    background:var(--panel);border:1px solid var(--hair);border-radius:16px;padding:20px;
+    transition:.2s border-color;
+  }
+  .mcard:hover{border-color:#3d3d55;}
+  .mcard-top{display:flex;align-items:center;justify-content:between;justify-content:space-between;margin-bottom:12px;}
+  .plat-badge{display:flex;align-items:center;gap:8px;}
+  .plat-icon{width:26px;height:26px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;}
+  .mcard h4{margin:0;font-size:15.5px;font-weight:600;}
+  .growth-chip{font-family:'JetBrains Mono';font-size:12.5px;font-weight:700;padding:3px 8px;border-radius:8px;}
+  .growth-chip.pos{color:var(--mint);background:rgba(46,204,113,0.12);}
+  .growth-chip.neg{color:var(--rose);background:rgba(251,69,112,0.12);}
+
+  .share-row{display:flex;justify-content:space-between;font-family:'JetBrains Mono';font-size:13px;margin:14px 0 6px;}
+  .share-row .jul{color:var(--mint);font-weight:600;}
+  .share-row .jun{color:var(--fog);font-weight:600;}
+  .bar{height:9px;border-radius:6px;overflow:hidden;display:flex;background:var(--panel-hi);}
+  .bar .fill-jul{background:linear-gradient(90deg,var(--mint-dim),var(--mint));}
+  .bar .fill-jun{background:#33334a;}
+  .mcard-foot{display:flex;justify-content:space-between;margin-top:12px;font-size:11.5px;color:var(--fog);}
+  .mcard-foot b{color:var(--mist);font-family:'JetBrains Mono';}
+
+  .neg-card .fill-jul{background:linear-gradient(90deg,#7a2340,var(--rose));}
+
+  .group-label{font-size:12px;text-transform:uppercase;letter-spacing:1.2px;color:var(--fog);margin:26px 0 12px;font-weight:600;}
+  .group-label:first-child{margin-top:0;}
+  .group-label.gg{color:#C4A6FF;}
+  .group-label.main{color:#F5A9DA;}
+
+  /* ---------- exec summary table ---------- */
+  .comp-table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--hair);border-radius:14px;overflow:hidden;}
+  .comp-table th{text-align:left;font-size:11.5px;text-transform:uppercase;letter-spacing:1px;color:var(--fog);padding:14px 18px;background:var(--panel-raised);font-weight:600;}
+  .comp-table td{padding:13px 18px;font-family:'JetBrains Mono';font-size:14px;border-top:1px solid var(--hair);}
+  .comp-table td:first-child{font-family:'Inter';color:var(--mist);}
+  .comp-table tr td.gg-col{color:#C4A6FF;font-weight:600;}
+  .comp-table tr td.main-col{color:#F5A9DA;font-weight:600;}
+
+  /* ---------- priorities ---------- */
+  .pri-cols{display:grid;grid-template-columns:1fr 1fr;gap:28px;}
+  @media(max-width:800px){.pri-cols{grid-template-columns:1fr;}}
+  .pri-item{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--hair);}
+  .pri-item:last-child{border-bottom:none;}
+  .pri-n{font-family:'JetBrains Mono';font-size:13px;color:var(--fog);flex:none;width:24px;padding-top:2px;}
+  .pri-item h5{margin:0 0 5px;font-size:14.5px;font-weight:600;}
+  .pri-item p{margin:0;font-size:13px;color:var(--mist);line-height:1.55;}
+
+  /* ---------- content mix bar ---------- */
+  .stackbar{display:flex;height:54px;border-radius:12px;overflow:hidden;border:1px solid var(--hair);}
+  .seg{display:flex;flex-direction:column;align-items:center;justify-content:center;color:white;font-family:'JetBrains Mono';}
+  .seg b{font-size:15px;}
+  .seg span{font-size:9.5px;opacity:.85;text-align:center;padding:0 4px;}
+  .legend{display:flex;gap:22px;margin-top:16px;flex-wrap:wrap;}
+  .legend-item{display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--mist);}
+  .swatch{width:10px;height:10px;border-radius:3px;}
+
+  /* ---------- formats ---------- */
+  .fmt-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+  @media(max-width:900px){.fmt-grid{grid-template-columns:repeat(2,1fr);}}
+  @media(max-width:600px){.fmt-grid{grid-template-columns:1fr;}}
+  .fmt-card{background:var(--panel);border:1px solid var(--hair);border-radius:14px;padding:16px;}
+  .fmt-card h5{margin:0 0 8px;font-size:14px;}
+  .fmt-meta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;}
+  .chip{font-size:10.5px;padding:3px 8px;border-radius:7px;background:var(--panel-raised);color:var(--mist);}
+  .status{font-size:10.5px;font-weight:700;padding:3px 9px;border-radius:20px;}
+  .status.proven{background:rgba(46,204,113,0.14);color:var(--mint);}
+  .status.test{background:rgba(139,92,246,0.16);color:#C4A6FF;}
+  .status.pending{background:rgba(224,184,74,0.14);color:var(--gold);}
+  .status.scheduled{background:rgba(166,164,188,0.14);color:var(--mist);}
+  .fmt-card p{margin:0;font-size:12px;color:var(--fog);line-height:1.5;}
+
+  /* ---------- calendar ---------- */
+  .cal-row{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;}
+  @media(max-width:900px){.cal-row{grid-template-columns:repeat(4,1fr);}}
+  @media(max-width:560px){.cal-row{grid-template-columns:repeat(2,1fr);}}
+  .cal-card{background:var(--panel);border:1px solid var(--hair);border-radius:12px;padding:14px 12px;min-height:150px;}
+  .cal-day{display:inline-block;font-family:'JetBrains Mono';font-size:11px;font-weight:700;color:white;background:linear-gradient(135deg,var(--violet),var(--magenta));padding:3px 9px;border-radius:7px;margin-bottom:9px;}
+  .cal-card h6{margin:0 0 4px;font-size:12.5px;}
+  .cal-card p{margin:0;font-size:11px;color:var(--fog);line-height:1.5;}
+  .cal-owner{margin-top:8px;font-size:10.5px;color:var(--mist);}
+
+  /* ---------- workflow timeline ---------- */
+  .flow{display:flex;gap:0;position:relative;}
+  @media(max-width:800px){.flow{flex-direction:column;}}
+  .flow-step{flex:1;background:var(--panel);border:1px solid var(--hair);border-radius:14px;padding:18px;margin-right:14px;position:relative;}
+  .flow-step:last-child{margin-right:0;}
+  .flow-time{font-family:'JetBrains Mono';color:var(--violet);font-weight:700;font-size:14px;margin-bottom:8px;display:block;}
+  .flow-step h5{margin:0 0 6px;font-size:14px;}
+  .flow-step p{margin:0;font-size:12.5px;color:var(--mist);line-height:1.5;}
+
+  .report-list{margin-top:26px;display:grid;grid-template-columns:repeat(2,1fr);gap:10px;}
+  @media(max-width:700px){.report-list{grid-template-columns:1fr;}}
+  .report-list li{list-style:none;background:var(--panel);border:1px solid var(--hair);border-radius:10px;padding:12px 14px;font-size:12.5px;color:var(--mist);}
+  .report-list b{color:var(--paper);}
+
+  /* ---------- platform rules ---------- */
+  .rules-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  @media(max-width:800px){.rules-grid{grid-template-columns:1fr;}}
+  .rule-card{background:var(--panel);border:1px solid var(--hair);border-radius:14px;padding:18px;}
+  .rule-card h5{margin:0 0 12px;font-size:14px;display:flex;align-items:center;gap:8px;}
+  .rule-card h5 .tagpill{font-size:10px;padding:2px 7px;border-radius:6px;}
+  .rule-card ul{margin:0;padding-left:18px;}
+  .rule-card li{font-size:12.5px;color:var(--mist);line-height:1.7;}
+
+  /* ---------- inspo ---------- */
+  .tag-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
+  @media(max-width:800px){.tag-grid{grid-template-columns:repeat(2,1fr);}}
+  .tag-card{background:var(--panel);border:1px solid var(--hair);border-radius:12px;padding:14px;}
+  .tag-card .h{font-family:'JetBrains Mono';color:var(--magenta);font-weight:700;font-size:13px;margin-bottom:6px;}
+  .tag-card p{margin:0;font-size:11.5px;color:var(--fog);line-height:1.5;}
+
+  /* ---------- KPI ---------- */
+  .kpi-cols{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+  @media(max-width:800px){.kpi-cols{grid-template-columns:1fr;}}
+  .kpi-table{width:100%;border-collapse:collapse;}
+  .kpi-table th{text-align:left;font-size:10.5px;text-transform:uppercase;letter-spacing:1px;color:var(--fog);padding:10px 12px;border-bottom:1px solid var(--hair);}
+  .kpi-table td{padding:10px 12px;font-size:12.5px;border-bottom:1px solid var(--hair);color:var(--mist);}
+  .kpi-table td.target{font-family:'JetBrains Mono';color:var(--mint);font-weight:700;}
+  .kpi-table tr:last-child td{border-bottom:none;}
+
+  /* ---------- assignments ---------- */
+  .team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
+  @media(max-width:900px){.team-grid{grid-template-columns:repeat(2,1fr);}}
+  @media(max-width:560px){.team-grid{grid-template-columns:1fr;}}
+  .team-card{background:var(--panel);border:1px solid var(--hair);border-radius:14px;padding:16px;}
+  .avatar{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--violet),var(--magenta));display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;margin-bottom:10px;}
+  .team-card h6{margin:0 0 6px;font-size:13.5px;}
+  .team-card .role{font-size:10.5px;color:var(--violet);text-transform:uppercase;letter-spacing:.6px;margin-bottom:8px;}
+  .team-card p{margin:0;font-size:11.5px;color:var(--fog);line-height:1.5;}
+
+  footer{border-top:1px solid var(--hair);padding:44px 0 30px;color:var(--fog);font-size:12px;}
+  footer .fl{display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px;}
+  footer .word{font-family:'Space Grotesk';font-weight:700;color:var(--mist);font-size:15px;}
+
+  ::selection{background:var(--violet);color:white;}
+</style>
+</head>
+<body>
+
+<div class="ticker-wrap">
+  <div class="ticker-track" id="tickerTrack"></div>
+</div>
+
+<div class="topbar">
+  <div class="logo">
+    <div class="mark">R</div>
+    <div class="word">RYVAL</div>
+    <div class="tag">August 2026 Content Plan</div>
+  </div>
+  <nav class="pills">
+    <a href="#summary">Summary</a>
+    <a href="#results">Results</a>
+    <a href="#priorities">Priorities</a>
+    <a href="#mix">Content Mix</a>
+    <a href="#formats">Formats</a>
+    <a href="#calendar">Calendar</a>
+    <a href="#rules">Rules</a>
+    <a href="#kpis">KPIs</a>
+    <a href="#team">Team</a>
+  </nav>
+</div>
+
+<div class="wrap hero">
+  <div class="eyebrow">Internal report · Jul 1–28, 2026</div>
+  <h1>Two funnels.<br><span>One prediction market to grow.</span></h1>
+  <p class="lede">GG discovers, Main converts. Every number below is reported separately for each funnel — because in July they told two very different stories.</p>
+
+  <div class="funnel-row">
+    <div class="funnel-card gg">
+      <div class="funnel-top">
+        <span class="funnel-tag gg">GG</span>
+        <span class="funnel-role">Discovery funnel</span>
+      </div>
+      <div class="funnel-big up">110,110</div>
+      <div class="funnel-sub">total views · <span class="up">+247%</span> vs June</div>
+      <div class="funnel-mini">
+        <div class="mini-stat"><b class="up">2,680</b><span>Engagement</span></div>
+        <div class="mini-stat"><b>28</b><span>Unique Videos</span></div>
+        <div class="mini-stat"><b>110</b><span>Total Posts</span></div>
+      </div>
+    </div>
+    <div class="funnel-card main">
+      <div class="funnel-top">
+        <span class="funnel-tag main">MAIN</span>
+        <span class="funnel-role">Conversion funnel</span>
+      </div>
+      <div class="funnel-big down">6,408</div>
+      <div class="funnel-sub">total views · <span class="down">-31.5%</span> vs June</div>
+      <div class="funnel-mini">
+        <div class="mini-stat"><b class="down">52</b><span>Engagement</span></div>
+        <div class="mini-stat"><b>20</b><span>Unique Videos</span></div>
+        <div class="mini-stat"><b class="down">12</b><span>Link Clicks</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ EXECUTIVE SUMMARY ============ -->
+<section id="summary">
+  <div class="wrap">
+    <div class="sec-head"><h2>Executive Summary</h2><span class="num">00</span></div>
+    <p class="sec-desc">GG is discovering — total views grew 247% in July, led by a 943% TikTok surge. Main is not converting — both of its channels declined even while running GG's same winning clips, and it generated only 12 link clicks all month. August's job is to keep scaling GG while fixing Main's distribution and CTA, not its content.</p>
+    <table class="comp-table">
+      <tr><th>Metric</th><th>GG</th><th>Main</th></tr>
+      <tr><td>Total views (Jul 1–28)</td><td class="gg-col">110,110</td><td class="main-col">6,408</td></tr>
+      <tr><td>Growth vs. June</td><td class="up">+247%</td><td class="down">-31.5%</td></tr>
+      <tr><td>Engagement</td><td class="gg-col">2,680</td><td class="main-col">52</td></tr>
+      <tr><td>Unique videos created</td><td class="gg-col">28</td><td class="main-col">20</td></tr>
+      <tr><td>Total posts (after crossposting)</td><td class="gg-col">110</td><td class="main-col">42</td></tr>
+      <tr><td>Link clicks</td><td class="gg-col">—</td><td class="main-col">12</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- ============ JULY RESULTS ============ -->
+<section id="results">
+  <div class="wrap">
+    <div class="sec-head"><h2>July Results — by Channel</h2><span class="num">01</span></div>
+    <p class="sec-desc">Every bar below reads like a market: the green share is July's slice of the Jun+Jul total — the bigger the green, the stronger the growth.</p>
+
+    <div class="group-label gg">GG — discovery</div>
+    <div class="card-grid" id="ggCards"></div>
+
+    <div class="group-label main">Main — conversion</div>
+    <div class="card-grid" id="mainCards"></div>
+  </div>
+</section>
+
+<!-- ============ PRIORITIES ============ -->
+<section id="priorities">
+  <div class="wrap">
+    <div class="sec-head"><h2>August Priorities</h2><span class="num">02</span></div>
+    <div class="pri-cols">
+      <div>
+        <div class="group-label gg">GG priorities</div>
+        <div id="ggPriorities"></div>
+      </div>
+      <div>
+        <div class="group-label main">Main priorities</div>
+        <div id="mainPriorities"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTENT MIX ============ -->
+<section id="mix">
+  <div class="wrap">
+    <div class="sec-head"><h2>Content Mix — GG</h2><span class="num">03</span></div>
+    <p class="sec-desc">Main runs no independent formats — it repurposes GG's top performers with a conversion caption.</p>
+    <div class="stackbar" id="stackbar"></div>
+    <div class="legend" id="legend"></div>
+  </div>
+</section>
+
+<!-- ============ FORMATS ============ -->
+<section id="formats">
+  <div class="wrap">
+    <div class="sec-head"><h2>Content Formats — GG</h2><span class="num">04</span></div>
+    <div class="fmt-grid" id="fmtGrid"></div>
+  </div>
+</section>
+
+<!-- ============ CALENDAR ============ -->
+<section id="calendar">
+  <div class="wrap">
+    <div class="sec-head"><h2>Weekly Calendar — GG</h2><span class="num">05</span></div>
+    <p class="sec-desc">Two posting slots daily: 2 PM &amp; 8 PM PHT. Videos are created today, posted tomorrow.</p>
+    <div class="cal-row" id="calRow"></div>
+
+    <div class="sec-head" style="margin-top:44px;"><h2 style="font-size:19px;">Main cadence — follows GG at a delay</h2></div>
+    <table class="kpi-table">
+      <tr><th>Cadence</th><th>Source</th><th>Action</th></tr>
+      <tr><td>Daily</td><td>GG's top 3 clips, prior 24–48h</td><td>Repurpose with conversion CTA</td></tr>
+      <tr><td>Weekly</td><td>Best GG post of the week</td><td>Main "best of the week" repost</td></tr>
+      <tr><td>Ongoing</td><td>Any GG post 200+ views/24h</td><td>Eligible for Main boost spend</td></tr>
+    </table>
+
+    <div class="sec-head" style="margin-top:44px;"><h2 style="font-size:19px;">Production workflow</h2></div>
+    <div class="flow">
+      <div class="flow-step"><span class="flow-time">12 PM</span><h5>Submit video ideas</h5><p>Post to ideas channel. Tag format type and platform.</p></div>
+      <div class="flow-step"><span class="flow-time">4 PM</span><h5>Submit drafts</h5><p>Raw cut ready for review. No captions yet.</p></div>
+      <div class="flow-step"><span class="flow-time">8 PM</span><h5>Finalize + schedule</h5><p>Caption added, post scheduled. Engage with FYP. Submit daily report.</p></div>
+    </div>
+    <ul class="report-list">
+      <li><b>Videos posted today</b> — platform, format, views after 1 hour</li>
+      <li><b>FYP engagement</b> — # accounts liked + commented on</li>
+      <li><b>Inspo bank</b> — 1 content idea added to shared channel</li>
+      <li><b>Flags</b> — shadow ban, viral signal, copyright strike</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ PLATFORM RULES ============ -->
+<section id="rules">
+  <div class="wrap">
+    <div class="sec-head"><h2>Platform Rules</h2><span class="num">06</span></div>
+    <div class="rules-grid" id="rulesGrid"></div>
+  </div>
+</section>
+
+<!-- ============ INSPO BANK ============ -->
+<section id="inspo">
+  <div class="wrap">
+    <div class="sec-head"><h2>Inspo Bank</h2><span class="num">07</span></div>
+    <p class="sec-desc">Every intern adds at least 1 piece of inspo to the shared channel daily. When creatively blocked, pull from the bank first.</p>
+    <div class="tag-grid" id="tagGrid"></div>
+  </div>
+</section>
+
+<!-- ============ KPIS ============ -->
+<section id="kpis">
+  <div class="wrap">
+    <div class="sec-head"><h2>August KPIs</h2><span class="num">08</span></div>
+    <div class="kpi-cols">
+      <div>
+        <div class="group-label gg">GG</div>
+        <table class="kpi-table" id="kpiGG"></table>
+      </div>
+      <div>
+        <div class="group-label main">Main</div>
+        <table class="kpi-table" id="kpiMain"></table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TEAM ============ -->
+<section id="team">
+  <div class="wrap">
+    <div class="sec-head"><h2>Assignments — Who Owns What</h2><span class="num">09</span></div>
+    <div class="team-grid" id="teamGrid"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap fl">
+    <div>
+      <div class="word">RYVAL</div>
+      <p style="max-width:260px;margin-top:8px;">Internal content operations report. Confidential — not for external distribution.</p>
+    </div>
+    <div>Figures pulled July 30, 2026 · Jul 1–28 basis</div>
+  </div>
+</footer>
+
+<script>
+const M = {mint:'#2ECC71', rose:'#FB4570'};
+
+// ---- ticker ----
+const tickItems = [
+  ["GG total views","+247%",true],
+  ["TikTok (GG)","+943%",true],
+  ["YouTube (GG)","+264%",true],
+  ["Facebook (GG)","+136%",true],
+  ["Instagram (GG)","-2.0%",false],
+  ["Main total views","-31.5%",false],
+  ["Main Facebook","-34.3%",false],
+  ["Main Instagram","-29.5%",false],
+  ["GG unique videos","28 → 110 posts",true],
+  ["Main unique videos","20 → 42 posts",true],
+  ["Main CTR","0.46%",false],
+];
+function buildTicker(){
+  const track = document.getElementById('tickerTrack');
+  let html = '';
+  for(let r=0;r<2;r++){
+    tickItems.forEach(([label,val,pos])=>{
+      html += `<span class="tick"><span class="dot"></span><b>${label}</b>&nbsp;<span class="${pos?'up':'down'}">${val}</span></span>`;
+    });
+  }
+  track.innerHTML = html;
+}
+buildTicker();
+
+// ---- channel cards (market-style share bars) ----
+const platformIcons = {TikTok:'🎵',YouTube:'▶',Facebook:'f',Instagram:'◎'};
+const platformColor = {TikTok:'#25F4EE',YouTube:'#FF4D4D',Facebook:'#4C8DF5',Instagram:'#E238A8'};
+
+function channelCard(name, jun, jul, growth, eng){
+  const isPos = !String(growth).startsWith('-');
+  const julShare = (jul/(jun+jul)*100);
+  const junShare = 100-julShare;
+  const barClass = isPos ? '' : 'neg-card';
+  return `
+  <div class="mcard ${barClass}">
+    <div class="mcard-top">
+      <div class="plat-badge">
+        <div class="plat-icon" style="background:${platformColor[name]}22;color:${platformColor[name]}">${platformIcons[name]}</div>
+        <h4>${name}</h4>
+      </div>
+      <span class="growth-chip ${isPos?'pos':'neg'}">${growth}</span>
+    </div>
+    <div class="share-row"><span class="jul">JUL ${julShare.toFixed(0)}%</span><span class="jun">JUN ${junShare.toFixed(0)}%</span></div>
+    <div class="bar"><div class="fill-jul" style="width:${julShare}%"></div><div class="fill-jun" style="width:${junShare}%"></div></div>
+    <div class="mcard-foot"><span>Eng. rate</span><b>${eng}</b></div>
+  </div>`;
+}
+
+document.getElementById('ggCards').innerHTML = [
+  channelCard('TikTok', 4705, 49057, '+943%', '4.1%'),
+  channelCard('YouTube', 9398, 34214, '+264%', '0.6%'),
+  channelCard('Facebook', 6961, 16419, '+136%', '1.0%'),
+  channelCard('Instagram', 10631, 10420, '-2.0%', '3.0%'),
+].join('');
+
+document.getElementById('mainCards').innerHTML = [
+  channelCard('Facebook', 3933, 2583, '-34.3%', '0.2%'),
+  channelCard('Instagram', 5427, 3825, '-29.5%', '1.2%'),
+].join('');
+
+// ---- priorities ----
+function pri(n,title,body){
+  return `<div class="pri-item"><div class="pri-n">${n}</div><div><h5>${title}</h5><p>${body}</p></div></div>`;
+}
+document.getElementById('ggPriorities').innerHTML = [
+  pri('01','Fix Instagram\'s reach','IG held flat while every other GG channel surged. Root cause: not enough Reels and inconsistent posting. Fix: Reels only, post daily, collab with Main on every GG post.'),
+  pri('02','Protect the TikTok surge','TikTok grew 943% in July with the highest engagement rate at 4.1%. Keep the format: big name + nostalgia + entertainment hook.'),
+  pri('03','Keep YouTube Shorts growing','YouTube grew 264% on the same cadence as TikTok. Every video still goes to Shorts the same day.'),
+  pri('04','Test 4 new formats','Meme overlays, Guess the Rank, IYKYK/POV, Educational all go live. Track performance by Aug 15, double down on the winner.'),
+  pri('05','Scale to 32+ unique videos','July produced 28 unique videos crossposted to 110 posts. August target: 32+, sustaining the same multiplier.'),
+].join('');
+document.getElementById('mainPriorities').innerHTML = [
+  pri('01','Reverse the decline','Both Main channels fell in July on identical source clips to GG. Fix the basics: consistent daily posting, no duplicate uploads, a first-2-second hook.'),
+  pri('02','Track clicks, not just views','Main generated only 12 link clicks in July. Log link clicks per post in the daily report.'),
+  pri('03','Systematize the GG feed','Pull Main\'s post from GG\'s top 3 performers of the prior 24–48h — not a 1:1 mirror.'),
+  pri('04','Tighten the CTA','Every caption already ends with a CTA + question, but conversion is near zero. Test urgency vs. curiosity vs. social proof weekly.'),
+].join('');
+
+// ---- content mix stacked bar ----
+const mix = [
+  {label:'Streamer clips',pct:65,color:'#8B5CF6'},
+  {label:'Prediction hooks',pct:15,color:'#2ECC71'},
+  {label:'Trending / pop culture',pct:12,color:'#E238A8'},
+  {label:'Educational / product',pct:8,color:'#E0B84A'},
+];
+document.getElementById('stackbar').innerHTML = mix.map(m=>
+  `<div class="seg" style="width:${m.pct}%;background:${m.color}"><b>${m.pct}%</b><span>${m.label}</span></div>`
+).join('');
+document.getElementById('legend').innerHTML = mix.map(m=>
+  `<div class="legend-item"><span class="swatch" style="background:${m.color}"></span>${m.label}</div>`
+).join('');
+
+// ---- formats ----
+const formats = [
+  ['Streamer clips','Daily','Love / Azi','Core format. Entertainment-first, prediction hook at end.','proven','Proven'],
+  ['Top 5 moments','3–4x/week','Love','Big name + countdown = high watch time.','proven','Proven'],
+  ['Throwback','2–3x/week','Angela / Azi','IShowSpeed, MrBeast, Dream, Technoblade. Consistently 1k+ views.','proven','Proven'],
+  ['Meme + relatable overlay','Daily (static)','Love','Low effort, high potential. Gaming/streaming/energy-drink topics.','test','Test'],
+  ['Guess the Rank','2x/week','Love','Pull gaming clips from Ryval community. Interactive = more comments.','test','Test'],
+  ['IYKYK / POV / Ranking','2x/week','Azi','Fast-paced niche content. Needs active audience demand.','test','Test'],
+  ['Educational / Fun facts','1–2x/week','Angela','Ludwig-style revenue breakdowns, Myth or Fact carousels.','test','Test'],
+  ['Community highlights','1x/week','Angela','Discord moments. Needs Discord mod setup first.','pending','Pending'],
+  ['Before vs. After','1x (Sept 19)','Angela','PopularMMO sobriety — 1-yr anniversary.','scheduled','Scheduled'],
+];
+document.getElementById('fmtGrid').innerHTML = formats.map(([name,freq,owner,note,cls,label])=>`
+  <div class="fmt-card">
+    <h5>${name}</h5>
+    <div class="fmt-meta">
+      <span class="chip">${freq}</span><span class="chip">${owner}</span>
+      <span class="status ${cls}">${label}</span>
+    </div>
+    <p>${note}</p>
+  </div>`).join('');
+
+// ---- calendar ----
+const cal = [
+  ['Mon','Sports','Top 5 / Throwback','World Cup moments, NBA highlight, speed sports clip','Love'],
+  ['Tue','Streaming / Esports','Streamer clip / Guess the Rank','Zoonyork Valorant, TenZ nostalgia, Benny IRL moment','Azi / New Intern'],
+  ['Wed','Drama / Gossip','Commentary style','Streamer beef, ban drama, viral beef clip','Angela'],
+  ['Thu','Sports','Top 5 / Relatable meme','FIFA, UFC, NBA crossover with streamers','Love'],
+  ['Fri','Streaming / Esports','Streamer clip / Educational','Fun facts, revenue breakdown, Ryval clip','Angela'],
+  ['Sat','Drama / Funny','Meme / IYKYK','Gaming meme, relatable gamer moment','Azi / New Intern'],
+  ['Sun','Drama / Funny','Community highlight / POV','Discord moment, Guess the Rank, throwback','Love'],
+];
+document.getElementById('calRow').innerHTML = cal.map(([d,theme,fmt,ex,owner])=>`
+  <div class="cal-card">
+    <span class="cal-day">${d}</span>
+    <h6>${theme}</h6>
+    <p>${fmt}</p>
+    <p style="margin-top:6px;">${ex}</p>
+    <div class="cal-owner">${owner}</div>
+  </div>`).join('');
+
+// ---- platform rules ----
+const rules = [
+  ['GG · TikTok', 'gg', ['Post every video same day as IG','Trending audio on every video — swap before export','Captions under 100 characters','No gambling or prediction language']],
+  ['GG · YouTube', 'gg', ['Every video goes to Shorts same day','+264% in July on the same cadence as TikTok — don\'t miss an upload','Title: [Creator] + [what happened]','Add #Shorts + creator hashtags']],
+  ['GG · Instagram', 'gg', ['Reels only — no carousels except breaking news','Collab with Main on every post until GG hits 1k followers','Hook in the first 2 seconds','Trending audio on every Reel']],
+  ['GG · Facebook', 'gg', ['Native upload — never crosspost from IG','Boost only posts with 200+ organic views/24h','Photo/carousel for breaking news only']],
+  ['Main · IG + FB', 'main', ['Signups not views — don\'t chase viral metrics','Reels only on Main IG — kill carousels','Every caption ends with a CTA + question','GG drives discovery → Main converts to ryval.com/landing']],
+];
+document.getElementById('rulesGrid').innerHTML = rules.map(([title,cls,items])=>`
+  <div class="rule-card">
+    <h5><span class="tagpill funnel-tag ${cls}">${cls.toUpperCase()}</span>${title.split('·')[1]}</h5>
+    <ul>${items.map(i=>`<li>${i}</li>`).join('')}</ul>
+  </div>`).join('');
+
+// ---- inspo bank ----
+const tags = [
+  ['#funny','Memes, reaction clips, chaotic streamer moments'],
+  ['#educational','Fun facts, revenue breakdowns, how-to gaming content'],
+  ['#community','Discord highlights, Ryval community moments'],
+  ['#trends','Trending audio, viral formats, TikTok sounds'],
+  ['#memes','Gaming memes, relatable gamer humor'],
+  ['#throwback','Old clips, nostalgia content, origin stories'],
+  ['#challenges','Viral challenges tied to streaming or gaming'],
+];
+document.getElementById('tagGrid').innerHTML = tags.map(([t,d])=>`
+  <div class="tag-card"><div class="h">${t}</div><p>${d}</p></div>`).join('');
+
+// ---- KPIs ----
+function kpiRows(rows){
+  return '<tr><th>KPI</th><th>Target</th><th>July</th></tr>' + rows.map(([k,t,c])=>
+    `<tr><td>${k}</td><td class="target">${t}</td><td>${c}</td></tr>`).join('');
+}
+document.getElementById('kpiGG').innerHTML = kpiRows([
+  ['Total views / month','140,000+','110,110'],
+  ['Engagement / month','3,500+','2,680'],
+  ['Unique videos created','32+','28'],
+  ['Posts / month','120+','110'],
+  ['TikTok views','60,000+','49,057'],
+  ['YouTube views','40,000+','34,214'],
+  ['Facebook views','20,000+','16,419'],
+  ['Instagram views','12,500+','10,420'],
+]);
+document.getElementById('kpiMain').innerHTML = kpiRows([
+  ['Total views / month','10,000+','6,408'],
+  ['Engagement / month','80+','52'],
+  ['Unique videos created','24+','20'],
+  ['Link clicks / month','40+','12'],
+  ['Posts / month','50+','42'],
+  ['Facebook views','3,500+','2,583'],
+  ['Instagram views','5,000+','3,825'],
+]);
+
+// ---- team ----
+const team = [
+  ['Love','GG','Lead content driver. Streamer clips, Meme overlays, Guess the Rank. Mon/Thu.'],
+  ['Azi','GG','Nostalgia & niche content. Streamer clips, Throwback, IYKYK/POV. Tue/Sat.'],
+  ['Angela','GG','Educational & community. Before vs. After, Community highlights. Wed/Fri.'],
+  ['Content Ops','MAIN','Daily clip selection, CTA testing, click tracking. No independent production.'],
+];
+document.getElementById('teamGrid').innerHTML = team.map(([name,role,note])=>`
+  <div class="team-card">
+    <div class="avatar">${name[0]}</div>
+    <h6>${name}</h6>
+    <div class="role">${role}</div>
+    <p>${note}</p>
+  </div>`).join('');
+</script>
+</body>
+</html>
